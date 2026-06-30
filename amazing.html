@@ -2,8 +2,8 @@
   <canvas id="c"></canvas>
   <script>
     const c = document.getElementById("c"),
-      x = c.getContext("3d"),
-      p = Array.from({ length: 250 }, () => ({ x: 0, y: 0 })),
+      x = c.getContext("2d"),
+      p = Array.from({ length: 40 }, () => ({ x: 0, y: 0 })),
       m = { x: 0, y: 0 };
     onmousemove = (e) => {
       m.x = e.clientX;
