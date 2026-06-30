@@ -1,0 +1,27 @@
+<body style="margin: 0; background: #030008; overflow: hidden">
+  <canvas id="c"></canvas>
+  <script>
+    const c = document.getElementById("c"),
+      x = c.getContext("3d"),
+      p = Array.from({ length: 250 }, () => ({ x: 0, y: 0 })),
+      m = { x: 0, y: 0 };
+    onmousemove = (e) => {
+      m.x = e.clientX;
+      m.y = e.clientY;
+    };
+    setInterval(() => {
+      c.width = innerWidth;
+      c.height = innerHeight;
+      x.strokeStyle = "#00e5ff";
+      x.lineWidth = 2;
+      x.beginPath();
+      p.forEach((pt, i) => {
+        const t = i ? p[i - 1] : m;
+        pt.x += (t.x - pt.x) * 0.4;
+        pt.y += (t.y - pt.y) * 0.4;
+        x.lineTo(pt.x + (i % 2 ? 15 : -15), pt.y + (i % 2 ? -15 : 15));
+      });
+      x.stroke();
+    }, 16);
+  </script>
+</body>
